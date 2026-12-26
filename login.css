@@ -1,0 +1,10 @@
+.login-page{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.5rem;padding:1.5rem;background:var(--soft)}
+.login-card{display:flex;flex-direction:column;gap:.6rem;width:100%;max-width:24rem;padding:2rem;background:var(--bg);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:8px}
+.login-card h1{font-size:2rem}
+.login-card label{font-weight:600}
+.login-card input:not([type=checkbox]){width:100%;padding:.65rem;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.login-card .show{font-weight:400}
+.login-card .btn{font:inherit;font-weight:600;cursor:pointer}
+.login-card .btn:disabled{opacity:.6;cursor:wait}
+#message:empty{display:none}
+#message{font-weight:600;border-left:4px solid #d33;padding-left:.75rem}

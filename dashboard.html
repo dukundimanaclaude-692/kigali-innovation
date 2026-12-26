@@ -1,0 +1,228 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kigali Innovation | Dashboard</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;600;700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="dashboard.css">
+</head>
+<body>
+
+<div class="dashboard-layout">
+
+    <aside class="sidebar" id="sidebar">
+        <a href="index.html" class="brand">
+            <span class="brand-icon">K</span>
+            <span>Kigali Innovation</span>
+        </a>
+
+        <div class="sidebar-label">MAIN MENU</div>
+
+        <nav class="side-nav">
+            <a href="#overview" class="nav-link active">▦ <span>Overview</span></a>
+            <a href="#projects" class="nav-link">💡 <span>Projects</span></a>
+            <a href="#members" class="nav-link admin-only">♙ <span>Members</span></a>
+            <a href="#categories" class="nav-link admin-only">▤ <span>Categories</span></a>
+            <a href="#events" class="nav-link">▣ <span>Events</span></a>
+            <a href="#messages" class="nav-link admin-only">✉ <span>Messages</span></a>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <a href="#profile" class="nav-link">⚙ <span>My Profile</span></a>
+            <button id="logoutBtn" class="logout-btn">↪ <span>Log out</span></button>
+        </div>
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <button id="menuToggle" class="menu-toggle" aria-label="Open menu">☰</button>
+
+            <div class="breadcrumb">
+                <span>Dashboard</span>
+                <span>/</span>
+                <strong>Overview</strong>
+            </div>
+
+            <div class="topbar-user">
+                <div class="user-avatar" id="userAvatar">U</div>
+                <div>
+                    <strong id="topUserName">Loading...</strong>
+                    <small id="topUserRole">Member</small>
+                </div>
+            </div>
+        </header>
+
+        <div class="page-content" id="overview">
+
+            <section class="welcome-section">
+                <div>
+                    <p class="eyebrow">YOUR INNOVATION SPACE</p>
+                    <h1>Welcome back, <span id="welcomeName">Innovator</span>!</h1>
+                    <p>Here is what's happening in your innovation community.</p>
+                </div>
+
+                <a href="#projects" class="primary-btn">Explore Projects</a>
+            </section>
+
+            <div id="dashboardMessage" class="notice" role="alert"></div>
+
+            <section class="stats-grid">
+
+                <article class="stat-card">
+                    <div class="stat-icon green">♙</div>
+                    <p>Total Members</p>
+                    <h2 id="totalUsers">--</h2>
+                    <small>Registered community members</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon blue">💡</div>
+                    <p>Total Projects</p>
+                    <h2 id="totalProjects">--</h2>
+                    <small>Innovation projects</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon orange">◷</div>
+                    <p>Pending Projects</p>
+                    <h2 id="pendingProjects">--</h2>
+                    <small>Awaiting review</small>
+                </article>
+
+                <article class="stat-card">
+                    <div class="stat-icon purple">▣</div>
+                    <p>Upcoming Events</p>
+                    <h2 id="totalEvents">--</h2>
+                    <small>Future community events</small>
+                </article>
+
+            </section>
+
+            <section class="content-grid">
+
+                <article class="panel projects-panel" id="projects">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Recent Projects</h2>
+                            <p>Latest innovation submissions</p>
+                        </div>
+                        <span class="panel-tag">Projects</span>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Project</th>
+                                    <th>Owner</th>
+                                    <th>Category</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody id="projectsTable">
+                                <tr><td colspan="4">Loading projects...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="panel events-panel" id="events">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Upcoming Events</h2>
+                            <p>Community activities</p>
+                        </div>
+                    </div>
+
+                    <div id="eventsList" class="events-list">
+                        Loading events...
+                    </div>
+                </article>
+
+            </section>
+
+            <section class="content-grid admin-section">
+
+                <article class="panel" id="members">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Recent Members</h2>
+                            <p>New community registrations</p>
+                        </div>
+                    </div>
+
+                    <div class="table-wrapper">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Member</th>
+                                    <th>Email</th>
+                                    <th>Role</th>
+                                </tr>
+                            </thead>
+                            <tbody id="membersTable">
+                                <tr><td colspan="3">Loading members...</td></tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </article>
+
+                <article class="panel" id="messages">
+                    <div class="panel-header">
+                        <div>
+                            <h2>Contact Messages</h2>
+                            <p>Latest visitor messages</p>
+                        </div>
+                        <span class="panel-tag" id="unreadMessages">Unread: --</span>
+                    </div>
+
+                    <div id="messagesList" class="messages-list">
+                        Loading messages...
+                    </div>
+                </article>
+
+            </section>
+
+            <section class="panel categories-panel" id="categories">
+                <div class="panel-header">
+                    <div>
+                        <h2>Innovation Categories</h2>
+                        <p>Areas where our community creates change</p>
+                    </div>
+                </div>
+                <div id="categoriesList" class="category-grid">
+                    Loading categories...
+                </div>
+            </section>
+
+            <section class="panel profile-panel" id="profile">
+                <div class="panel-header">
+                    <div>
+                        <h2>My Account</h2>
+                        <p>Your registered information</p>
+                    </div>
+                </div>
+                <div class="profile-details">
+                    <div><span>Full name</span><strong id="profileName">--</strong></div>
+                    <div><span>Email</span><strong id="profileEmail">--</strong></div>
+                    <div><span>Phone</span><strong id="profilePhone">--</strong></div>
+                    <div><span>Account role</span><strong id="profileRole">--</strong></div>
+                </div>
+            </section>
+
+            <footer class="footer">
+                © 2026 Kigali Innovation. All rights reserved.
+            </footer>
+
+        </div>
+    </main>
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
